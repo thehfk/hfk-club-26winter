@@ -55,7 +55,58 @@
     font-size: 15px;
     color: var(--text);
     line-height: 1.7;
-    white-space: pre-line;
+  }
+  header.page-header .intro p { margin: 0 0 12px; }
+  header.page-header .intro p:last-child { margin-bottom: 0; }
+
+  .hfk-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0 16px;
+  }
+  .hfk-type-box {
+    padding: 14px 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-align: left;
+  }
+  .hfk-type-box.active {
+    background: var(--soft);
+    border-color: var(--hfk-red);
+  }
+  .hfk-type-num {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .hfk-type-box.active .hfk-type-num { color: var(--hfk-red); }
+  .hfk-type-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 2px;
+  }
+  .hfk-type-box.active .hfk-type-name { color: var(--hfk-red); }
+  .hfk-type-metaphor {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  .hfk-type-desc {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .hfk-types { grid-template-columns: 1fr; gap: 8px; }
+    .hfk-type-box { padding: 12px 14px; }
   }
 
   .card {
@@ -814,15 +865,31 @@
 
   <header class="page-header">
     <h1>[26겨울] HFK 클럽 신청서</h1>
-    <div class="intro">커뮤니티 동아리 'HFK 클럽'에 오신 걸 환영합니다.
-
-HFK는 '느슨하지만 촘촘한' 커뮤니티를 만들어 가기 위해 2022년 봄부터 팀, 이벤트와 더불어 클럽을 운영하고 있습니다. 팀이 전공이라면 이벤트는 교양이고 클럽은 동아리입니다.
-
-1. 팀: 하나의 주제를 깊게 다루는 학습 그룹
-2. 이벤트: 멤버들의 지적 자극을 위한 커뮤니티 행사
-3. 클럽: 멤버들이 자체적으로 취미 활동을 영위하는 커뮤니티 동아리
-
-2026년 겨울 HFK 클럽은 20번째 시즌을 맞이합니다.</div>
+    <div class="intro">
+      <p>커뮤니티 동아리 'HFK 클럽'에 오신 걸 환영합니다.</p>
+      <p>HFK는 '느슨하지만 촘촘한' 커뮤니티를 만들어 가기 위해 2022년 봄부터 팀, 이벤트와 더불어 클럽을 운영하고 있습니다. 팀이 전공이라면 이벤트는 교양이고 클럽은 동아리입니다.</p>
+      <div class="hfk-types">
+        <div class="hfk-type-box">
+          <span class="hfk-type-num">01</span>
+          <div class="hfk-type-name">팀</div>
+          <div class="hfk-type-metaphor">전공</div>
+          <p class="hfk-type-desc">하나의 주제를 깊게 다루는 학습 그룹</p>
+        </div>
+        <div class="hfk-type-box">
+          <span class="hfk-type-num">02</span>
+          <div class="hfk-type-name">이벤트</div>
+          <div class="hfk-type-metaphor">교양</div>
+          <p class="hfk-type-desc">멤버들의 지적 자극을 위한 커뮤니티 행사</p>
+        </div>
+        <div class="hfk-type-box active">
+          <span class="hfk-type-num">03</span>
+          <div class="hfk-type-name">클럽</div>
+          <div class="hfk-type-metaphor">동아리</div>
+          <p class="hfk-type-desc">멤버들이 자체적으로 취미 활동을 영위하는 커뮤니티 동아리</p>
+        </div>
+      </div>
+      <p>2026년 겨울 HFK 클럽은 20번째 시즌을 맞이합니다.</p>
+    </div>
   </header>
 
   <img src="./images/hero.jpg" alt="26겨울 HFK 클럽 오픈" class="hero-image" loading="lazy">
