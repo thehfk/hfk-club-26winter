@@ -252,6 +252,7 @@
   .tag-challenge { background: var(--tag-challenge-bg); color: var(--tag-challenge); }
   .tag-study { background: var(--tag-study-bg); color: var(--tag-study); }
   .tag-hobby { background: var(--tag-hobby-bg); color: var(--tag-hobby); }
+  .tag-new { background: var(--hfk-red); color: #fff; letter-spacing: 0.3px; }
   .club-meta {
     margin: 0;
     font-size: 13px;
@@ -347,6 +348,24 @@
     white-space: pre-line;
   }
   .club-card.expanded .club-body-full { display: block; }
+  .club-review {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--soft);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: normal;
+  }
+  .club-review-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--hfk-red);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
   .empty-state {
     grid-column: 1 / -1;
     text-align: center;
@@ -792,10 +811,14 @@ function renderClubs() {
     const imgHtml = `<img class="club-image" src="${escapeAttr(imgUrl)}" alt="${escapeAttr(club.name)}" loading="lazy" onerror="this.style.display='none'">`;
 
     const isSelected = state.selected.has(club.value);
+    const reviewHtml = club.review
+      ? `<div class="club-review"><span class="club-review-label">멤버 후기</span>${renderRich(club.review)}</div>`
+      : "";
+    const isNew = club.season_count === 1;
     card.innerHTML = `
       ${imgHtml}
       <div class="club-card-body">
-        <div class="club-body-full">${renderRich(club.intro).replace(/\n/g, "<br>")}</div>
+        <div class="club-body-full">${renderRich(club.intro).replace(/\n/g, "<br>")}${reviewHtml}</div>
         <div class="club-head">
           <div style="flex:1">
             <div class="club-title"><span class="club-id">${escapeHtml(club.id)}</span>${escapeHtml(club.name)}</div>
@@ -803,6 +826,7 @@ function renderClubs() {
           </div>
         </div>
         <div class="club-tags">
+          ${isNew ? `<span class="tag tag-new">NEW</span>` : ""}
           <span class="tag tag-${club.mode === '온라인' ? 'online' : 'offline'}">${escapeHtml(club.mode)}</span>
           <span class="tag tag-${club.type === '챌린지' ? 'challenge' : club.type === '스터디' ? 'study' : 'hobby'}">${escapeHtml(club.type)}형</span>
           ${club.displayStatus ? `<span class="tag tag-${club.displayStatus === 'closed' ? 'closed' : 'soon'}">${escapeHtml({closed:'마감', soon:'오픈 예정'}[club.displayStatus] || club.displayStatus)}</span>` : ""}
