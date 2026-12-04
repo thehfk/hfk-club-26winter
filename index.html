@@ -366,6 +366,231 @@
     letter-spacing: 0.5px;
     margin-bottom: 4px;
   }
+
+  /* Quiz launcher */
+  .quiz-launcher {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--soft);
+    border-radius: 12px;
+    margin: 0 0 24px;
+  }
+  .quiz-launcher-text h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .quiz-launcher-text p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .quiz-start-btn {
+    flex-shrink: 0;
+    padding: 12px 22px;
+    background: var(--hfk-red);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .quiz-start-btn:hover { background: #7a0000; }
+
+  /* Quiz modal */
+  .quiz-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 1000;
+  }
+  .quiz-modal.open { display: block; }
+  .quiz-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+  }
+  .quiz-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    max-width: 520px;
+    max-height: calc(100vh - 60px);
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 28px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .quiz-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  .quiz-close:hover { background: var(--soft); color: var(--text); }
+  .quiz-progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 999px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .quiz-progress-bar {
+    height: 100%;
+    background: var(--hfk-red);
+    transition: width 0.3s ease;
+    width: 25%;
+  }
+  .quiz-step { flex: 1; overflow-y: auto; }
+  .quiz-step-label {
+    font-size: 12px;
+    color: var(--hfk-red);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .quiz-question {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 6px;
+    line-height: 1.4;
+  }
+  .quiz-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+  }
+  .quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14.5px;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .quiz-option:hover { border-color: var(--hfk-red); }
+  .quiz-option.selected {
+    background: var(--soft);
+    border-color: var(--hfk-red);
+    color: var(--hfk-red);
+    font-weight: 600;
+  }
+  .quiz-option-emoji { font-size: 20px; flex-shrink: 0; }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .quiz-back, .quiz-next {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .quiz-next {
+    background: var(--hfk-red);
+    border-color: var(--hfk-red);
+    color: #fff;
+  }
+  .quiz-next:hover:not(:disabled) { background: #7a0000; }
+  .quiz-back:hover:not(:disabled) { color: var(--text); border-color: var(--text); }
+  .quiz-back:disabled, .quiz-next:disabled { opacity: 0.4; cursor: not-allowed; }
+  .quiz-results-summary {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 16px;
+    line-height: 1.6;
+  }
+  .quiz-rec-card {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    background: var(--soft);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .quiz-rec-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .quiz-rec-thumb {
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .quiz-rec-body { flex: 1; min-width: 0; }
+  .quiz-rec-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 4px;
+  }
+  .quiz-rec-match {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--hfk-red);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .quiz-rec-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    .quiz-launcher { flex-direction: column; align-items: flex-start; padding: 18px; }
+    .quiz-start-btn { width: 100%; }
+    .quiz-dialog { padding: 28px 20px 20px; }
+    .quiz-question { font-size: 17px; }
+  }
   .empty-state {
     grid-column: 1 / -1;
     text-align: center;
@@ -630,6 +855,27 @@ HFK는 '느슨하지만 촘촘한' 커뮤니티를 만들어 가기 위해 2022�
   <div class="card compact" id="seasonInfoCard">
     <h2 id="seasonInfoTitle">시즌 클럽 모집</h2>
     <div class="body" id="seasonInfoBody">불러오는 중...</div>
+  </div>
+
+  <div class="quiz-launcher">
+    <div class="quiz-launcher-text">
+      <h3>🎯 어떤 클럽이 나에게 맞을까요?</h3>
+      <p>간단한 질문 4개로 당신에게 어울리는 클럽 3개를 추천해 드릴게요.</p>
+    </div>
+    <button type="button" class="quiz-start-btn" id="quizStartBtn">클럽 추천 받기</button>
+  </div>
+
+  <div class="quiz-modal" id="quizModal" aria-hidden="true" role="dialog" aria-labelledby="quizQuestionTitle">
+    <div class="quiz-overlay" id="quizOverlay"></div>
+    <div class="quiz-dialog">
+      <button type="button" class="quiz-close" id="quizCloseBtn" aria-label="닫기">×</button>
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div class="quiz-step" id="quizStep"></div>
+      <div class="quiz-nav" id="quizNav">
+        <button type="button" class="quiz-back" id="quizBack">이전</button>
+        <button type="button" class="quiz-next" id="quizNext">다음</button>
+      </div>
+    </div>
   </div>
 
   <div class="filter-bar">
@@ -1172,6 +1418,280 @@ document.getElementById("hfkForm").addEventListener("submit", async function(ev)
     alert("제출 실패: " + e.message + "\n\n페이지를 새로고침하고 다시 시도해주세요.");
     btn.disabled = false;
     btn.textContent = "제출하기";
+  }
+});
+
+/* ============================================================
+   나에게 맞는 클럽 퀴즈
+   ============================================================ */
+const CLUB_TAGS = {
+  "0": ["writing","career"],
+  "1": ["writing"],
+  "2": ["reflection","writing"],
+  "3": ["writing","career"],
+  "4": ["writing"],
+  "a": ["career"],
+  "b": ["drink","social"],
+  "c": ["writing","career"],
+  "d": ["food","social"],
+  "e": ["writing"],
+  "f": ["social"],
+  "g": ["art","outdoor"],
+  "h": ["drink","social"],
+  "i": ["reflection","writing"],
+  "j": ["writing","reflection"],
+  "k": ["food","social"],
+  "l": ["writing","career"],
+  "m": ["music","art"],
+  "n": ["career","writing"],
+  "o": ["drink","social"],
+  "p": ["music","drink"],
+  "q": ["music","social"],
+  "r": ["leadership","career","reflection"],
+  "s": ["music","drink"],
+};
+
+const QUIZ_QUESTIONS = [
+  {
+    key: "goal",
+    label: "질문 1 / 4",
+    title: "이번 겨울, 무엇을 원하시나요?",
+    hint: "가장 끌리는 하나를 골라주세요.",
+    multi: false,
+    options: [
+      { v: "challenge", emoji: "📝", label: "꾸준한 습관·기록 만들기" },
+      { v: "study",     emoji: "📚", label: "깊이 있는 공부·대화" },
+      { v: "hobby",     emoji: "🎨", label: "즐거운 경험·만남" },
+      { v: "any",       emoji: "🤷", label: "아직 모르겠어요" },
+    ],
+  },
+  {
+    key: "mode",
+    label: "질문 2 / 4",
+    title: "모임 형태는 어떤 게 좋으세요?",
+    hint: "",
+    multi: false,
+    options: [
+      { v: "온라인",   emoji: "💻", label: "집에서 편하게 (온라인)" },
+      { v: "오프라인", emoji: "🤝", label: "직접 만나서 (오프라인)" },
+      { v: "any",     emoji: "🤷", label: "상관없어요" },
+    ],
+  },
+  {
+    key: "themes",
+    label: "질문 3 / 4",
+    title: "어떤 테마가 끌리시나요?",
+    hint: "복수 선택 가능 (최대 3개)",
+    multi: true,
+    maxSelect: 3,
+    options: [
+      { v: "writing",    emoji: "✍️", label: "글쓰기·책·기록" },
+      { v: "career",     emoji: "🚀", label: "커리어·AI·전략" },
+      { v: "reflection", emoji: "🪞", label: "회고·자기성찰" },
+      { v: "food",       emoji: "🍜", label: "음식·미식" },
+      { v: "drink",      emoji: "🍷", label: "술·바" },
+      { v: "music",      emoji: "🎵", label: "음악·공연" },
+      { v: "art",        emoji: "📷", label: "아트·사진" },
+      { v: "outdoor",    emoji: "🚶", label: "야외·활동" },
+      { v: "leadership", emoji: "🧭", label: "리더십·조직" },
+    ],
+  },
+  {
+    key: "budget",
+    label: "질문 4 / 4",
+    title: "디파짓 범위는 어떠세요?",
+    hint: "참여도에 따라 환급되는 금액입니다.",
+    multi: false,
+    options: [
+      { v: "low",  emoji: "💰", label: "3만원 이하만 보여주세요" },
+      { v: "mid",  emoji: "💸", label: "10만원까지 괜찮아요" },
+      { v: "any",  emoji: "🤷", label: "상관없어요" },
+    ],
+  },
+];
+
+const quizState = { step: 0, answers: {} };
+
+function openQuiz() {
+  quizState.step = 0;
+  quizState.answers = {};
+  QUIZ_QUESTIONS.forEach(q => { quizState.answers[q.key] = q.multi ? [] : null; });
+  document.getElementById("quizModal").classList.add("open");
+  document.getElementById("quizModal").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  renderQuizStep();
+}
+
+function closeQuiz() {
+  document.getElementById("quizModal").classList.remove("open");
+  document.getElementById("quizModal").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function renderQuizStep() {
+  const step = quizState.step;
+  const total = QUIZ_QUESTIONS.length;
+  const bar = document.getElementById("quizProgressBar");
+  const stepEl = document.getElementById("quizStep");
+  const backBtn = document.getElementById("quizBack");
+  const nextBtn = document.getElementById("quizNext");
+
+  if (step >= total) {
+    // Results screen
+    bar.style.width = "100%";
+    const recs = computeRecommendations();
+    stepEl.innerHTML = `
+      <div class="quiz-step-label">추천 완료</div>
+      <h3 class="quiz-question">이런 클럽은 어떠세요?</h3>
+      <p class="quiz-results-summary">답변을 바탕으로 가장 잘 맞을 것 같은 ${recs.length}개를 골라봤어요. 카드를 누르면 해당 클럽으로 이동합니다.</p>
+      <div id="quizRecList"></div>
+    `;
+    const list = document.getElementById("quizRecList");
+    if (recs.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted);font-size:14px;padding:16px;background:var(--soft);border-radius:8px;">조건에 맞는 클럽이 없어요. 필터를 조정하거나 전체를 둘러보시겠어요?</p>`;
+    } else {
+      recs.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "quiz-rec-card";
+        const imgUrl = r.club.image || `./images/${r.club.id}.jpg`;
+        const meta = [r.club.mode, r.club.type + "형", r.club.deposit].filter(Boolean).join(" · ");
+        const matchPct = Math.min(99, Math.round(r.score / r.maxScore * 100));
+        card.innerHTML = `
+          <img class="quiz-rec-thumb" src="${imgUrl}" alt="${r.club.name}" loading="lazy" onerror="this.style.display='none'">
+          <div class="quiz-rec-body">
+            <div class="quiz-rec-name">${r.club.name}<span class="quiz-rec-match">${matchPct}% 매치</span></div>
+            <div class="quiz-rec-meta">${meta}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          closeQuiz();
+          const target = document.querySelector(`.club-card[data-id="${r.club.id}"]`);
+          if (target) {
+            target.classList.remove("hidden");
+            target.classList.add("expanded");
+            const dBtn = target.querySelector(".detail-btn");
+            if (dBtn) dBtn.textContent = "소개 접기 ▴";
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.style.outline = "3px solid var(--hfk-red)";
+            setTimeout(() => { target.style.outline = ""; }, 2000);
+          }
+        });
+        list.appendChild(card);
+      });
+    }
+    backBtn.textContent = "이전";
+    backBtn.disabled = false;
+    nextBtn.textContent = "닫기";
+    return;
+  }
+
+  const q = QUIZ_QUESTIONS[step];
+  bar.style.width = `${((step + 1) / total) * 100}%`;
+  stepEl.innerHTML = `
+    <div class="quiz-step-label">${q.label}</div>
+    <h3 class="quiz-question" id="quizQuestionTitle">${q.title}</h3>
+    ${q.hint ? `<p class="quiz-hint">${q.hint}</p>` : ""}
+    <div class="quiz-options" id="quizOptionsList"></div>
+  `;
+  const list = document.getElementById("quizOptionsList");
+  const current = quizState.answers[q.key];
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-option";
+    const isSelected = q.multi ? current.includes(opt.v) : current === opt.v;
+    if (isSelected) btn.classList.add("selected");
+    btn.innerHTML = `<span class="quiz-option-emoji">${opt.emoji}</span><span>${opt.label}</span>`;
+    btn.addEventListener("click", () => {
+      if (q.multi) {
+        const idx = current.indexOf(opt.v);
+        if (idx >= 0) {
+          current.splice(idx, 1);
+        } else if (current.length < (q.maxSelect || 99)) {
+          current.push(opt.v);
+        }
+        renderQuizStep();
+      } else {
+        quizState.answers[q.key] = opt.v;
+        // Auto-advance for single-select
+        setTimeout(() => {
+          quizState.step++;
+          renderQuizStep();
+        }, 160);
+      }
+    });
+    list.appendChild(btn);
+  });
+
+  backBtn.textContent = "이전";
+  backBtn.disabled = step === 0;
+  nextBtn.textContent = step === total - 1 ? "결과 보기" : "다음";
+  const hasAnswer = q.multi ? current.length > 0 : current !== null;
+  nextBtn.disabled = !hasAnswer;
+}
+
+function computeRecommendations() {
+  const { goal, mode, themes, budget } = quizState.answers;
+  const scored = [];
+  let maxPossible = 0;
+  // Max = 4 (goal) + 3 (mode) + 2*themes.length + 0 (budget is filter only)
+  maxPossible = 4 + 3 + Math.min(themes.length, 3) * 2;
+
+  CLUBS.forEach(club => {
+    if (club.hidden) return;
+    // Budget filter
+    if (budget === "low" && (club.deposit_amount || 0) > 30000) return;
+    if (budget === "mid" && (club.deposit_amount || 0) > 100000) return;
+
+    let score = 0;
+    // Q1 goal
+    if (goal === "any") score += 2;
+    else if (goal === "challenge" && club.type === "챌린지") score += 4;
+    else if (goal === "study"     && club.type === "스터디") score += 4;
+    else if (goal === "hobby"     && club.type === "취미")   score += 4;
+
+    // Q2 mode
+    if (mode === "any") score += 1.5;
+    else if (club.mode === mode) score += 3;
+
+    // Q3 themes
+    const tags = CLUB_TAGS[club.id] || [];
+    themes.forEach(t => { if (tags.includes(t)) score += 2; });
+
+    // Small boosts: has review (established), NEW (fresh), capacity available
+    if (club.review) score += 0.3;
+
+    scored.push({ club, score });
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  // Only return clubs that match at least one dimension meaningfully
+  const minScore = Math.max(2, maxPossible * 0.25);
+  return scored.filter(r => r.score >= minScore).slice(0, 3).map(r => ({ ...r, maxScore: maxPossible }));
+}
+
+document.getElementById("quizStartBtn").addEventListener("click", openQuiz);
+document.getElementById("quizCloseBtn").addEventListener("click", closeQuiz);
+document.getElementById("quizOverlay").addEventListener("click", closeQuiz);
+document.getElementById("quizBack").addEventListener("click", () => {
+  if (quizState.step === QUIZ_QUESTIONS.length) {
+    quizState.step = QUIZ_QUESTIONS.length - 1;
+  } else if (quizState.step > 0) {
+    quizState.step--;
+  }
+  renderQuizStep();
+});
+document.getElementById("quizNext").addEventListener("click", () => {
+  if (quizState.step >= QUIZ_QUESTIONS.length) {
+    closeQuiz();
+    return;
+  }
+  quizState.step++;
+  renderQuizStep();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.getElementById("quizModal").classList.contains("open")) {
+    closeQuiz();
   }
 });
 </script>
