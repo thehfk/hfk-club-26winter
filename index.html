@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[26겨울] HFK 클럽 신청서</title>
+<style>
+  :root {
+    --hfk-red: #980000;
+    --hfk-red-soft: #f4ecec;
+    --text: #1a1a1a;
+    --muted: #666;
+    --line: #e5e5e5;
+    --line-strong: #d0d0d0;
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --focus: rgba(152, 0, 0, 0.15);
+    --soft: #f4f0f0;
+    --tag-online: #1a5b8a;
+    --tag-online-bg: #e8f1f8;
+    --tag-offline: #6b4423;
+    --tag-offline-bg: #f3ece3;
+    --tag-challenge: #2d6a4f;
+    --tag-challenge-bg: #e5f1ec;
+    --tag-study: #5a3d8a;
+    --tag-study-bg: #ede7f5;
+    --tag-hobby: #a0522d;
+    --tag-hobby-bg: #f5ebe2;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 120px; }
+
+  header.page-header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  header.page-header h1 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--hfk-red);
+    letter-spacing: -0.01em;
+  }
+  header.page-header .intro {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .card .body {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text);
+    white-space: pre-line;
+  }
+  .card.compact { padding: 20px 24px; }
+  .hero-image { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0 0 20px; }
+
+  .filter-bar {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .filter-row:last-child { margin-bottom: 0; }
+  .filter-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 52px;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.12s;
+    font-family: inherit;
+  }
+  .chip:hover { border-color: var(--hfk-red); color: var(--hfk-red); }
+  .chip.active {
+    background: var(--hfk-red);
+    color: #fff;
+    border-color: var(--hfk-red);
+  }
+  .chip .count { font-size: 12px; opacity: 0.7; }
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 14px;
+    font-size: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: inherit;
+    background: #fff;
+  }
+  .search-box:focus {
+    outline: none;
+    border-color: var(--hfk-red);
+    box-shadow: 0 0 0 3px var(--focus);
+  }
+  .filter-summary {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 4px 0 0;
+  }
+
+  .club-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .club-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 0;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .club-card-body {
+    padding: 16px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .club-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--soft);
+    display: block;
+    border-bottom: 1px solid var(--line);
+  }
+  .club-card:hover { border-color: var(--hfk-red); }
+  .club-card.selected {
+    border-color: var(--hfk-red);
+    background: var(--hfk-red-soft);
+  }
+  .club-card.hidden { display: none; }
+  .club-card.disabled {
+    opacity: 0.55;
+    background: #f7f7f7;
+    cursor: not-allowed;
+  }
+  .club-card.disabled:hover { border-color: var(--line); }
+  .club-card.disabled .club-check { cursor: not-allowed; }
+  .tag-closed { background: #efefef; color: #666; }
+  .tag-soon { background: #fff4e6; color: #b06b00; }
+  .club-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .club-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+    flex: 1;
+  }
+  .club-id {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--hfk-red);
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-right: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .club-season {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+  .club-check {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    accent-color: var(--hfk-red);
+    cursor: pointer;
+    margin: 2px 0 0;
+  }
+  .club-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .tag-online { background: var(--tag-online-bg); color: var(--tag-online); }
+  .tag-offline { background: var(--tag-offline-bg); color: var(--tag-offline); }
+  .tag-challenge { background: var(--tag-challenge-bg); color: var(--tag-challenge); }
+  .tag-study { background: var(--tag-study-bg); color: var(--tag-study); }
+  .tag-hobby { background: var(--tag-hobby-bg); color: var(--tag-hobby); }
+  .club-meta {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+  }
+  .club-meta dt {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 12.5px;
+  }
+  .club-meta dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .club-actions { margin-top: 4px; }
+  .detail-btn {
+    background: none;
+    border: none;
+    color: var(--hfk-red);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    text-decoration: underline;
+  }
+  .detail-btn:hover { color: #7a0000; }
+  .add-btn {
+    padding: 8px 18px;
+    border: 1.5px solid var(--hfk-red);
+    color: var(--hfk-red);
+    background: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .add-btn:hover:not(:disabled) { background: rgba(152,0,0,0.08); }
+  .add-btn.added {
+    background: var(--hfk-red);
+    color: #fff;
+  }
+  .add-btn.added:hover { background: #7a0000; }
+  .add-btn:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+  .club-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .club-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    height: 5px;
+    background: #eee;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--hfk-red);
+    transition: width 0.3s ease;
+    border-radius: 999px;
+    width: 0;
+  }
+  .progress-bar.warning { background: #f59e0b; }
+  .progress-bar.full { background: #dc2626; }
+  .progress-text { flex-shrink: 0; white-space: nowrap; font-weight: 600; color: var(--text); }
+  .club-progress.no-cap .progress-bar-wrap { display: none; }
+  .club-progress.no-cap { justify-content: flex-start; color: var(--muted); }
+  .club-progress.no-cap .progress-text { color: var(--muted); font-weight: 500; }
+  .host-sns { display: inline-flex; gap: 8px; margin-left: 8px; vertical-align: middle; }
+  .host-sns a { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; color: var(--hfk-red); opacity: 0.75; transition: opacity 0.15s; }
+  .host-sns a:hover { opacity: 1; }
+  .host-sns svg { width: 100%; height: 100%; fill: currentColor; }
+  .club-body-full {
+    display: none;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text);
+    white-space: pre-line;
+  }
+  .club-card.expanded .club-body-full { display: block; }
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .form-section { margin-top: 32px; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    padding-left: 4px;
+  }
+  .q-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .required::after { content: " *"; color: var(--hfk-red); }
+  .q-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    white-space: pre-line;
+    line-height: 1.65;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--hfk-red);
+    box-shadow: 0 0 0 3px var(--focus);
+  }
+  textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt:hover { background: #f7f7f7; border-color: #ccc; }
+  .opt input {
+    margin: 4px 0 0;
+    accent-color: var(--hfk-red);
+    flex-shrink: 0;
+  }
+  .opt span { font-size: 14.5px; line-height: 1.5; }
+  .promise-list {
+    margin: 0 0 14px;
+    padding: 14px 16px 14px 32px;
+    background: var(--soft);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .promise-list li { margin: 4px 0; }
+  .selected-summary {
+    background: var(--soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text);
+    min-height: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .selected-summary.empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .selected-chip {
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    padding: 3px 4px 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .selected-chip .chip-remove {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-family: inherit;
+    transition: background 0.12s, color 0.12s;
+  }
+  .selected-chip .chip-remove:hover {
+    background: var(--hfk-red);
+    color: #fff;
+  }
+  .error {
+    color: var(--hfk-red);
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+  }
+  .error.show { display: block; }
+  .footer-note {
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: var(--soft);
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    white-space: pre-line;
+  }
+  .submit-wrap {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 24px;
+  }
+  button[type="submit"] {
+    background: var(--hfk-red);
+    color: #fff;
+    border: 0;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, transform 0.05s;
+  }
+  button[type="submit"]:hover { background: #7a0000; }
+  button[type="submit"]:active { transform: translateY(1px); }
+  button[type="submit"]:disabled { background: #ccc; cursor: not-allowed; }
+
+  .sticky-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    background: var(--text);
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 20px 10px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    z-index: 50;
+    opacity: 0;
+    transform: translate(-50%, 80px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .sticky-bar.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+  .sticky-bar .count-num {
+    font-weight: 700;
+    color: #ffb1b1;
+    font-size: 15px;
+  }
+  .sticky-bar button {
+    background: var(--hfk-red);
+    color: #fff;
+    border: 0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sticky-bar button:hover { background: #b30000; }
+
+  .done {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 48px 28px;
+    text-align: center;
+  }
+  .done h2 {
+    color: var(--hfk-red);
+    margin: 0 0 14px;
+    font-size: 22px;
+  }
+  .done p { margin: 8px 0; font-size: 15px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 16px 12px 140px; }
+    header.page-header { padding: 22px 20px; }
+    header.page-header h1 { font-size: 21px; }
+    .card { padding: 20px 18px; }
+    .filter-bar { padding: 14px 16px; }
+    .club-grid { grid-template-columns: 1fr; }
+    .filter-label { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-header">
+    <h1>[26겨울] HFK 클럽 신청서</h1>
+    <div class="intro">커뮤니티 동아리 'HFK 클럽'에 오신 걸 환영합니다.
+
+HFK는 '느슨하지만 촘촘한' 커뮤니티를 만들어 가기 위해 2022년 봄부터 팀, 이벤트와 더불어 클럽을 운영하고 있습니다. 팀이 전공이라면 이벤트는 교양이고 클럽은 동아리입니다.
+
+1. 팀: 하나의 주제를 깊게 다루는 학습 그룹
+2. 이벤트: 멤버들의 지적 자극을 위한 커뮤니티 행사
+3. 클럽: 멤버들이 자체적으로 취미 활동을 영위하는 커뮤니티 동아리
+
+2026년 겨울 HFK 클럽은 20번째 시즌을 맞이합니다.</div>
+  </header>
+
+  <img src="./images/hero.jpg" alt="26겨울 HFK 클럽 오픈" class="hero-image" loading="lazy">
+
+  <div class="card compact">
+    <h2>신청 전 필독 사항</h2>
+    <div class="body">1. HFK 클럽은 멤버들이 자체적으로 운영하는 동아리입니다. 클럽 운영자(a.k.a. 호스트)가 없는 클럽의 경우 멤버 중에서 랜덤으로 호스트가 정해집니다. <u>신청서 제출 시 모든 멤버가 자동으로 호스트 후보가 됩니다.</u>
+
+2. HFK 클럽은 멤버들의 교류와 성장을 위한 작은 커뮤니티입니다. <u>적극적인 참여와 기여가 중요합니다.</u>
+
+3. 클럽은 3개월 동안 운영되며 월 1회 오프라인 모임(총 3회) 또는 주 1회 온라인 미션(총 10회)을 기본으로 합니다.
+
+4. 참여도를 높이기 위해 모든 클럽은 디파짓 제도로 운영됩니다. 클럽별로 디파짓을 내고 참여도에 따라 리워드(환급) 받는 방식입니다. (잔여 디파짓은 HFK 임대료와 클럽 운영비로 사용됩니다)
+
+5. <u>디파짓 금액: 챌린지형 클럽 회당 1만원, 스터디형 회당 2만원, 취미형 회당 1만원</u>
+
+6. <u>시즌 공식 일정이 모두 끝난 후</u> 적립된 리워드를 환급해드립니다.
+
+7. 일부 클럽의 경우 정원이 있습니다. <u>신청 인원이 많을 경우 호스트가 신청 동기를 바탕으로 선정하게 됩니다. 신청 동기를 잘 작성해주세요.</u>
+
+8. <u>클럽 중복 신청이 가능합니다. (2~3개 추천)</u>
+
+9. 정모에 빈자리가 생길 경우 '시즌 번개 클럽' 채널을 통해 다른 클럽 멤버를 초대할 수 있습니다.
+
+10. 팀/이벤트/클럽 일정은 HFK 캘린더에서 확인하실 수 있습니다.
+
+11. 비시즌 멤버(OB 멤버)도 HFK 후원금 납부 후 참여 가능합니다.</div>
+  </div>
+
+  <div class="card compact" id="seasonInfoCard">
+    <h2 id="seasonInfoTitle">시즌 클럽 모집</h2>
+    <div class="body" id="seasonInfoBody">불러오는 중...</div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-row">
+      <span class="filter-label">진행</span>
+      <div class="chip-group" id="modeFilter">
+        <button class="chip active" data-mode="all" type="button">전체 <span class="count" id="cnt-all"></span></button>
+        <button class="chip" data-mode="온라인" type="button">온라인 <span class="count" id="cnt-online"></span></button>
+        <button class="chip" data-mode="오프라인" type="button">오프라인 <span class="count" id="cnt-offline"></span></button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">유형</span>
+      <div class="chip-group" id="typeFilter">
+        <button class="chip active" data-type="all" type="button">전체</button>
+        <button class="chip" data-type="챌린지" type="button">챌린지</button>
+        <button class="chip" data-type="스터디" type="button">스터디</button>
+        <button class="chip" data-type="취미" type="button">취미</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <input class="search-box" id="searchBox" type="text" placeholder="클럽명·키워드 검색 (예: 와인, 글쓰기, AI)" autocomplete="off">
+    </div>
+    <div class="filter-summary" id="filterSummary"></div>
+  </div>
+
+  <div class="club-grid" id="clubGrid"></div>
+
+  <form id="hfkForm" novalidate class="form-section">
+
+    <h2 class="section-title">신청 정보 입력</h2>
+
+    <div class="card">
+      <div class="q-title required">선택한 클럽</div>
+      <div class="q-desc">2-3개 신청 추천 (온라인 1-2개, 오프라인 1-2개). 위의 카드에서 체크해 주세요.</div>
+      <div class="selected-summary empty" id="selectedSummary">담은 클럽이 없습니다. 위의 카드에서 '담기' 버튼을 눌러 신청할 클럽을 담아 주세요.</div>
+      <div class="error" data-for="clubs">하나 이상 선택해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">이름</div>
+      <input type="text" id="name" autocomplete="name">
+      <div class="error" data-for="name">이름을 입력해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">이메일</div>
+      <div class="q-desc">HFK 슬랙에서 사용하는 이메일로 초대됩니다. 슬랙 이메일 다시 확인 후 입력해 주세요.</div>
+      <input type="email" id="email" autocomplete="email">
+      <div class="error" data-for="email">올바른 이메일을 입력해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">전화번호</div>
+      <input type="tel" id="phone" autocomplete="tel" placeholder="010-0000-0000">
+      <div class="error" data-for="phone">전화번호를 입력해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">호스트 지원</div>
+      <div class="options" id="host"></div>
+      <div class="error" data-for="host">하나를 선택해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">신청 동기</div>
+      <div class="q-desc">선택하신 클럽 신청 동기를 적어주세요. <u>신청 인원이 많을 경우 호스트가 신청 동기를 보고 클럽원을 선정합니다.</u> 선정되지 않아도 걱정하지 마세요. 모든 클럽 동일하게 정모에 자리가 생길 경우 '시즌 번개 클럽'을 통해 초대를 받을 수 있습니다.</div>
+      <textarea id="motivation"></textarea>
+      <div class="error" data-for="motivation">신청 동기를 작성해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">가입 대상</div>
+      <div class="q-desc">비시즌 멤버는 후원금 납부 후 참여 가능합니다.
+국민은행 010-6833-0704 (위어드벤처) / 3개월 18만원</div>
+      <div class="options" id="target"></div>
+      <div class="error" data-for="target">하나를 선택해 주세요.</div>
+    </div>
+
+    <div class="card">
+      <div class="q-title required">클럽 참여 약속</div>
+      <ul class="promise-list">
+        <li>호스트가 시간을 들여 자리를 마련하는만큼 적극적으로 참여하기로 해요.</li>
+        <li>필요한 경우 호스트를 도와서 클럽 운영에 기여해 주세요.</li>
+        <li>호스트에게 아낌없는 지지와 응원을 보내주세요.</li>
+      </ul>
+      <div class="options" id="promise"></div>
+      <div class="error" data-for="promise">약속에 동의해 주세요.</div>
+    </div>
+
+    <div class="footer-note">12/7(월) 자정에 신청 마감합니다. 12/8(화) 클럽원 확정 후 12/9(수)부터 HFK 슬랙의 각 클럽별 채널로 초대드립니다. 남겨주신 이메일로 초대드리니 이메일을 잘 확인해주세요.
+클럽 확정된 분들은 12/9(수) 슬랙 클럽 채널에서 디파짓 안내를 확인해주세요.
+12/12(토)까지 클럽 채널에 초대가 되지 않은 경우 신청자가 많아서 선정이 되지 않은 경우입니다. 12/13(일) - 12/14(월) 추가 접수를 받을 예정입니다.</div>
+
+    <div class="submit-wrap">
+      <button type="submit" id="submitBtn">제출하기</button>
+    </div>
+  </form>
+
+  <div class="done" id="done" style="display:none">
+    <h2>신청이 접수되었습니다</h2>
+    <p>HFK 슬랙 채널 초대는 12/9(수)부터 순차적으로 진행됩니다.</p>
+  </div>
+
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+  <span><span class="count-num" id="stickyCount">0</span>개 클럽 선택</span>
+  <button type="button" id="scrollToForm">신청 폼으로</button>
+</div>
+
+
+<script>
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwr-s_ct55lEvLjZM_T_CBHXIs0A4Z0hdNvyudupm_KoQzdY0eR3vR76nyZHT-C8xrjhg/exec";
+const APPS_AUTH = "hfk1004";
+let SEASON = "";
+
+
+let CLUBS = [];
+
+const HOST_OPTS = [
+  "호스트 지원합니다.",
+  "지원은 하지 않지만 제가 맡게 되면 성심성의껏 운영하겠습니다."
+];
+const TARGET_OPTS = [
+  "겨울시즌 멤버입니다",
+  "ODS/ODC 멤버입니다",
+  "HFK 파트너 (OB 파트너 포함) 입니다",
+  "비시즌 멤버 후원금 납부 (3개월 18만원) 합니다"
+];
+
+const state = {
+  selected: new Set(),
+  mode: "all",
+  type: "all",
+  query: ""
+};
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+function renderRich(s) {
+  return escapeHtml(s).replace(/\[u\]/g, "<u>").replace(/\[\/u\]/g, "</u>");
+}
+
+function renderClubs() {
+  const grid = document.getElementById("clubGrid");
+  grid.innerHTML = "";
+  CLUBS.forEach((club, idx) => {
+    if (club.hidden) return;
+    const card = document.createElement("div");
+    card.className = "club-card" + (club.displayStatus ? " disabled" : "");
+    card.dataset.id = club.id;
+    card.dataset.mode = club.mode;
+    card.dataset.type = club.type;
+    card.dataset.status = club.displayStatus || "";
+    card.dataset.searchText = (club.name + " " + (club.intro || "") + " " + (club.host || "") + " " + (club.location || "")).toLowerCase();
+
+    const metaItems = [];
+    metaItems.push(`<dt>일정</dt><dd>${renderRich(club.schedule)}</dd>`);
+    if (club.time) metaItems.push(`<dt>시간</dt><dd>${renderRich(club.time)}</dd>`);
+    if (club.location) metaItems.push(`<dt>장소</dt><dd>${renderRich(club.location)}</dd>`);
+    if (club.capacity) metaItems.push(`<dt>정원</dt><dd>${renderRich(club.capacity)}</dd>`);
+    metaItems.push(`<dt>디파짓</dt><dd>${renderRich(club.deposit)}</dd>`);
+    const snsIcons = [];
+    if (club.instagram) {
+      snsIcons.push(`<a href="https://instagram.com/${escapeAttr(club.instagram)}" target="_blank" rel="noopener" title="Instagram @${escapeAttr(club.instagram)}" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.897 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.897-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a>`);
+    }
+    if (club.linkedin) {
+      const linkedinUrl = String(club.linkedin).startsWith("http") ? club.linkedin : `https://linkedin.com/in/${club.linkedin}`;
+      snsIcons.push(`<a href="${escapeAttr(linkedinUrl)}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>`);
+    }
+    const hostCell = renderRich(club.host) + (snsIcons.length ? `<span class="host-sns">${snsIcons.join("")}</span>` : "");
+    metaItems.push(`<dt>호스트</dt><dd>${hostCell}</dd>`);
+
+    // 이미지 우선순위: frontmatter image 필드 > ./images/{club_id}.png (자동)
+    const imgUrl = club.image || `./images/${club.id}.jpg`;
+    const imgHtml = `<img class="club-image" src="${escapeAttr(imgUrl)}" alt="${escapeAttr(club.name)}" loading="lazy" onerror="this.style.display='none'">`;
+
+    const isSelected = state.selected.has(club.value);
+    card.innerHTML = `
+      ${imgHtml}
+      <div class="club-card-body">
+        <div class="club-body-full">${renderRich(club.intro).replace(/\n/g, "<br>")}</div>
+        <div class="club-head">
+          <div style="flex:1">
+            <div class="club-title"><span class="club-id">${escapeHtml(club.id)}</span>${escapeHtml(club.name)}</div>
+            ${club.season ? `<div class="club-season">${escapeHtml(club.season)}</div>` : ""}
+          </div>
+        </div>
+        <div class="club-tags">
+          <span class="tag tag-${club.mode === '온라인' ? 'online' : 'offline'}">${escapeHtml(club.mode)}</span>
+          <span class="tag tag-${club.type === '챌린지' ? 'challenge' : club.type === '스터디' ? 'study' : 'hobby'}">${escapeHtml(club.type)}형</span>
+          ${club.displayStatus ? `<span class="tag tag-${club.displayStatus === 'closed' ? 'closed' : 'soon'}">${escapeHtml({closed:'마감', soon:'오픈 예정'}[club.displayStatus] || club.displayStatus)}</span>` : ""}
+        </div>
+        <dl class="club-meta">${metaItems.join("")}</dl>
+        <div class="club-progress" data-club-value="${escapeAttr(club.value)}" data-capacity="${club.capacityNum || ''}">
+          <div class="progress-bar-wrap"><div class="progress-bar"></div></div>
+          <span class="progress-text">신청 현황 로드 중...</span>
+        </div>
+        <div class="club-actions">
+          <button class="detail-btn" type="button">소개 펼치기 ▾</button>
+          <button class="add-btn${isSelected ? " added" : ""}" type="button" data-value="${escapeAttr(club.value)}"${club.displayStatus ? " disabled" : ""}>${isSelected ? "✓ 담김" : "+ 담기"}</button>
+        </div>
+      </div>
+    `;
+    if (isSelected) card.classList.add("selected");
+
+    const addBtn = card.querySelector(".add-btn");
+    const detailBtn = card.querySelector(".detail-btn");
+
+    addBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (club.displayStatus) return;
+      if (state.selected.has(club.value)) {
+        state.selected.delete(club.value);
+        addBtn.classList.remove("added");
+        addBtn.textContent = "+ 담기";
+        card.classList.remove("selected");
+      } else {
+        state.selected.add(club.value);
+        addBtn.classList.add("added");
+        addBtn.textContent = "✓ 담김";
+        card.classList.add("selected");
+      }
+      updateSelectionUI();
+    });
+
+    detailBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const expanded = card.classList.toggle("expanded");
+      detailBtn.textContent = expanded ? "소개 접기 ▴" : "소개 펼치기 ▾";
+    });
+
+    // 카드 클릭(이미지/본문) → 소개 펼치기. 담기/펼치기 버튼은 각자 이벤트로 처리
+    card.addEventListener("click", (e) => {
+      if (e.target === addBtn || e.target === detailBtn) return;
+      const expanded = card.classList.toggle("expanded");
+      detailBtn.textContent = expanded ? "소개 접기 ▴" : "소개 펼치기 ▾";
+    });
+
+    grid.appendChild(card);
+  });
+
+  const visibleClubs = CLUBS.filter(c => !c.hidden);
+  document.getElementById("cnt-all").textContent = visibleClubs.length;
+  document.getElementById("cnt-online").textContent = visibleClubs.filter(c => c.mode === "온라인").length;
+  document.getElementById("cnt-offline").textContent = visibleClubs.filter(c => c.mode === "오프라인").length;
+
+  applyFilters();
+}
+
+function applyFilters() {
+  const cards = document.querySelectorAll(".club-card");
+  let visible = 0;
+  cards.forEach(card => {
+    const modeOk = state.mode === "all" || card.dataset.mode === state.mode;
+    const typeOk = state.type === "all" || card.dataset.type === state.type;
+    const queryOk = !state.query || card.dataset.searchText.includes(state.query);
+    if (modeOk && typeOk && queryOk) {
+      card.classList.remove("hidden");
+      visible++;
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+
+  const grid = document.getElementById("clubGrid");
+  let empty = grid.querySelector(".empty-state");
+  if (visible === 0) {
+    if (!empty) {
+      empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "조건에 맞는 클럽이 없습니다. 필터를 조정해 보세요.";
+      grid.appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+
+  document.getElementById("filterSummary").textContent = `${visible}개 클럽 표시 중`;
+}
+
+function updateSelectionUI() {
+  const summary = document.getElementById("selectedSummary");
+  if (state.selected.size === 0) {
+    summary.classList.add("empty");
+    summary.textContent = "담은 클럽이 없습니다. 위의 카드에서 '담기' 버튼을 눌러 신청할 클럽을 담아 주세요.";
+  } else {
+    summary.classList.remove("empty");
+    summary.innerHTML = "";
+    state.selected.forEach(v => {
+      const club = CLUBS.find(c => c.value === v);
+      const chip = document.createElement("span");
+      chip.className = "selected-chip";
+      chip.innerHTML = `<span>${escapeHtml(club.id)}. ${escapeHtml(club.name)}</span><button type="button" class="chip-remove" aria-label="${escapeAttr(club.name)} 삭제">×</button>`;
+      chip.querySelector(".chip-remove").addEventListener("click", () => {
+        state.selected.delete(v);
+        const card = document.querySelector(`.club-card[data-id="${club.id}"]`);
+        if (card) {
+          card.classList.remove("selected");
+          const addBtn = card.querySelector(".add-btn");
+          if (addBtn) {
+            addBtn.classList.remove("added");
+            addBtn.textContent = "+ 담기";
+          }
+        }
+        updateSelectionUI();
+      });
+      summary.appendChild(chip);
+    });
+  }
+  document.getElementById("stickyCount").textContent = state.selected.size;
+  document.getElementById("stickyBar").classList.toggle("show", state.selected.size > 0);
+}
+
+document.getElementById("modeFilter").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#modeFilter .chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  state.mode = chip.dataset.mode;
+  applyFilters();
+});
+document.getElementById("typeFilter").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#typeFilter .chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  state.type = chip.dataset.type;
+  applyFilters();
+});
+document.getElementById("searchBox").addEventListener("input", (e) => {
+  state.query = e.target.value.trim().toLowerCase();
+  applyFilters();
+});
+
+document.getElementById("scrollToForm").addEventListener("click", () => {
+  document.getElementById("hfkForm").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+function buildOptions(containerId, items, name, type) {
+  const c = document.getElementById(containerId);
+  items.forEach((v, i) => {
+    const id = containerId + "_" + i;
+    const label = document.createElement("label");
+    label.className = "opt";
+    label.innerHTML = `<input type="${type}" name="${name}" id="${id}" value="${escapeAttr(v)}"><span>${escapeHtml(v)}</span>`;
+    c.appendChild(label);
+  });
+}
+
+buildOptions("host", HOST_OPTS, "host", "radio");
+buildOptions("target", TARGET_OPTS, "target", "radio");
+buildOptions("promise", ["약속합니다."], "promise", "checkbox");
+
+loadAndRender();
+
+async function loadAndRender() {
+  try {
+    const res = await fetch('./data/clubs.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    SEASON = data.season || "";
+    CLUBS = (data.clubs || []).map(c => {
+      let capNum = null;
+      if (c.capacity) {
+        const m = String(c.capacity).match(/(\d+)(?:-(\d+))?/);
+        if (m) capNum = m[2] ? parseInt(m[2]) : parseInt(m[1]);
+      }
+      return {
+        ...c,
+        season: c.season_count ? `${c.season_count}번째 시즌` : "",
+        // "open"은 활성 상태이므로 표시/disable에 사용하지 않음
+        displayStatus: (c.status && c.status !== "open") ? c.status : null,
+        capacityNum: capNum,
+      };
+    });
+    renderClubs();
+    loadSeasonInfo();
+    loadCounts();
+    setInterval(loadCounts, 30000);
+    window.addEventListener('focus', loadCounts);
+  } catch (e) {
+    console.error('clubs.json load failed', e);
+    alert('클럽 목록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
+  }
+}
+
+async function loadSeasonInfo() {
+  try {
+    const res = await fetch('./data/season-info.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const info = await res.json();
+    const titleEl = document.getElementById('seasonInfoTitle');
+    const bodyEl = document.getElementById('seasonInfoBody');
+    if (titleEl && info.title) titleEl.textContent = info.title;
+    if (bodyEl) {
+      const phases = (info.phases || []).map((p, i) => `${i + 1}. ${p.label}: ${p.value}`).join('\n');
+      const s = info.stats || {};
+      const statsLine = s.total != null
+        ? `\n\n신청 가능한 클럽 총 ${s.total}개 (온라인 ${s.online}개, 오프라인 ${s.offline}개)\n온라인 클럽은 숫자(${s.online_range}), 오프라인 클럽은 알파벳(${s.offline_range})으로 표시됩니다.`
+        : '';
+      bodyEl.textContent = phases + statsLine;
+    }
+  } catch (e) {
+    console.error('season-info.json load failed', e);
+  }
+}
+
+async function loadCounts() {
+  if (!SEASON) return;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      signal: controller.signal,
+      body: JSON.stringify({
+        action: "listCounts",
+        auth: APPS_AUTH,
+        season: SEASON,
+      }),
+    });
+    clearTimeout(timeoutId);
+    const result = await res.json();
+    if (!result.ok) throw new Error(result.error || 'listCounts failed');
+    const counts = result.counts || {};
+    document.querySelectorAll('.club-progress').forEach(el => {
+      el.style.display = '';  // 이전 실패 후 다시 보이게
+      const value = el.dataset.clubValue;
+      const cap = parseInt(el.dataset.capacity, 10);
+      // 호스트는 기본 참여이므로 +1
+      const count = (counts[value] || 0) + 1;
+      const bar = el.querySelector('.progress-bar');
+      const text = el.querySelector('.progress-text');
+      if (cap) {
+        const pct = Math.min(100, Math.round((count / cap) * 100));
+        bar.style.width = pct + '%';
+        bar.classList.toggle('warning', pct >= 80 && pct < 100);
+        bar.classList.toggle('full', pct >= 100);
+        text.textContent = `${count} / ${cap}명`;
+        el.classList.remove('no-cap');
+      } else {
+        text.textContent = `${count}명 신청`;
+        el.classList.add('no-cap');
+      }
+    });
+  } catch (e) {
+    clearTimeout(timeoutId);
+    console.error('counts fetch failed', e);
+    // 실패 시 게이지 숨김 (다음 갱신 때 재시도)
+    document.querySelectorAll('.club-progress').forEach(el => {
+      el.style.display = 'none';
+    });
+  }
+}
+
+function showError(key, show) {
+  const e = document.querySelector(`.error[data-for="${key}"]`);
+  if (e) e.classList.toggle("show", show);
+}
+
+function getChecked(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+}
+
+document.getElementById("hfkForm").addEventListener("submit", async function(ev) {
+  ev.preventDefault();
+
+  const clubs = Array.from(state.selected);
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const host = (document.querySelector('input[name="host"]:checked')||{}).value;
+  const motivation = document.getElementById("motivation").value.trim();
+  const target = (document.querySelector('input[name="target"]:checked')||{}).value;
+  const promise = getChecked("promise");
+
+  let ok = true;
+  showError("clubs", clubs.length === 0); ok = ok && clubs.length > 0;
+  showError("name", !name); ok = ok && !!name;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  showError("email", !emailOk); ok = ok && emailOk;
+  showError("phone", !phone); ok = ok && !!phone;
+  showError("host", !host); ok = ok && !!host;
+  showError("motivation", !motivation); ok = ok && !!motivation;
+  showError("target", !target); ok = ok && !!target;
+  showError("promise", promise.length === 0); ok = ok && promise.length > 0;
+
+  if (!ok) {
+    const firstErr = document.querySelector(".error.show");
+    if (firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "제출 중...";
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      // Apps Script는 Content-Type을 설정하면 CORS preflight 발생하므로 생략
+      body: JSON.stringify({
+        action: "apply",
+        auth: APPS_AUTH,
+        season: SEASON,
+        name: name,
+        email: email,
+        phone: phone,
+        host: host,
+        motivation: motivation,
+        target: target,
+        promise: promise[0] || "",
+        clubs: clubs,
+      }),
+    });
+    const result = await res.json();
+    if (!result.ok) throw new Error(result.error || "서버 오류");
+
+    // 성공 UI
+    document.getElementById("hfkForm").style.display = "none";
+    document.querySelector(".filter-bar").style.display = "none";
+    document.getElementById("clubGrid").style.display = "none";
+    document.querySelectorAll(".card.compact").forEach(el => el.style.display = "none");
+    document.querySelector("header.page-header").style.display = "none";
+    document.getElementById("done").style.display = "block";
+    const sticky = document.getElementById("stickyBar");
+    if (sticky) sticky.classList.remove("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    console.error(e);
+    alert("제출 실패: " + e.message + "\n\n페이지를 새로고침하고 다시 시도해주세요.");
+    btn.disabled = false;
+    btn.textContent = "제출하기";
+  }
+});
+</script>
+</body>
+</html>

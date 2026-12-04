@@ -1,0 +1,19 @@
+{
+  "season": "26겨울",
+  "title": "2026 겨울시즌 클럽 모집",
+  "phases": [
+    { "key": "recruit",       "label": "멤버 모집",  "value": "12/5(토) - 12/7(월)" },
+    { "key": "confirm",       "label": "멤버 확정",  "value": "12/8(화)" },
+    { "key": "invite",        "label": "클럽 초대",  "value": "12/9(수) - 12/12(토)" },
+    { "key": "extra_recruit", "label": "추가 모집",  "value": "12/13(일) - 12/14(월)" },
+    { "key": "operate",       "label": "클럽 운영",  "value": "12/15(화) - 2/28(일)" }
+  ],
+  "stats": {
+    "total": 23,
+    "online": 5,
+    "offline": 18,
+    "online_range": "0-4",
+    "offline_range": "a-r"
+  },
+  "notes": "다음 시즌 오픈 시 이 파일만 편집하세요. index.html 헤더와 대시보드 미선정 DM 문구가 자동 반영됩니다."
+}
