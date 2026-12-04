@@ -9,11 +9,11 @@
     { "key": "operate",       "label": "클럽 운영",  "value": "12/15(화) - 2/28(일)" }
   ],
   "stats": {
-    "total": 23,
+    "total": 24,
     "online": 5,
-    "offline": 18,
+    "offline": 19,
     "online_range": "0-4",
-    "offline_range": "a-r"
+    "offline_range": "a-s"
   },
   "notes": "다음 시즌 오픈 시 이 파일만 편집하세요. index.html 헤더와 대시보드 미선정 DM 문구가 자동 반영됩니다."
 }
