@@ -1160,7 +1160,7 @@ function renderClubs() {
           ${club.displayStatus ? `<span class="tag tag-${club.displayStatus === 'closed' ? 'closed' : 'soon'}">${escapeHtml({closed:'마감', soon:'오픈 예정'}[club.displayStatus] || club.displayStatus)}</span>` : ""}
         </div>
         <dl class="club-meta">${metaItems.join("")}</dl>
-        <div class="club-progress" data-club-value="${escapeAttr(club.value)}" data-capacity="${club.capacityNum || ''}">
+        <div class="club-progress" data-club-value="${escapeAttr(club.value)}" data-capacity="${club.capacityNum || ''}" data-soft-cap="${club.type === '챌린지' ? '1' : ''}">
           <div class="progress-bar-wrap"><div class="progress-bar"></div></div>
           <span class="progress-text">신청 현황 로드 중...</span>
         </div>
@@ -1401,11 +1401,18 @@ async function loadCounts() {
       const bar = el.querySelector('.progress-bar');
       const text = el.querySelector('.progress-text');
       if (cap) {
+        const softCap = el.dataset.softCap === '1';
         const pct = Math.min(100, Math.round((count / cap) * 100));
         bar.style.width = pct + '%';
-        bar.classList.toggle('warning', pct >= 80 && pct < 100);
-        bar.classList.toggle('full', pct >= 100);
-        text.textContent = `${count} / ${cap}명`;
+        if (softCap) {
+          // 가상 cap (챌린지): 마감/경고 색상 표시 안 함
+          bar.classList.remove('warning', 'full');
+          text.textContent = count >= cap ? `${count}명 참여 중` : `${count} / ${cap}명`;
+        } else {
+          bar.classList.toggle('warning', pct >= 80 && pct < 100);
+          bar.classList.toggle('full', pct >= 100);
+          text.textContent = `${count} / ${cap}명`;
+        }
         el.classList.remove('no-cap');
       } else {
         text.textContent = `${count}명 신청`;
