@@ -409,6 +409,22 @@
     color: var(--text);
     white-space: normal;
   }
+
+  /* 담기 불가 상태 */
+  .club-card.unavailable { opacity: 0.68; }
+  .club-card.unavailable .club-image { filter: grayscale(0.6); }
+  .club-card.unavailable:hover { border-color: var(--line); }
+  .club-card.unavailable .add-btn {
+    border-color: var(--line) !important;
+    color: var(--muted) !important;
+    background: #f6f3ef !important;
+    cursor: not-allowed !important;
+  }
+  .tag-unavailable {
+    background: #f1eceb;
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
   .club-review-label {
     display: block;
     font-size: 11px;
@@ -1160,7 +1176,7 @@ function renderClubs() {
           ${club.displayStatus ? `<span class="tag tag-${club.displayStatus === 'closed' ? 'closed' : 'soon'}">${escapeHtml({closed:'마감', soon:'오픈 예정'}[club.displayStatus] || club.displayStatus)}</span>` : ""}
         </div>
         <dl class="club-meta">${metaItems.join("")}</dl>
-        <div class="club-progress" data-club-value="${escapeAttr(club.value)}" data-capacity="${club.capacityNum || ''}" data-soft-cap="${club.type === '챌린지' ? '1' : ''}">
+        <div class="club-progress" data-club-value="${escapeAttr(club.value)}" data-capacity="${club.capacityNum || ''}" data-soft-cap="${club.type === '챌린지' ? '1' : ''}" data-has-channel="${club.has_channel === false ? '' : '1'}">
           <div class="progress-bar-wrap"><div class="progress-bar"></div></div>
           <span class="progress-text">신청 현황 로드 중...</span>
         </div>
@@ -1396,6 +1412,7 @@ async function loadCounts() {
       el.style.display = '';  // 이전 실패 후 다시 보이게
       const value = el.dataset.clubValue;
       const cap = parseInt(el.dataset.capacity, 10);
+      const hasChannel = el.dataset.hasChannel === '1';
       // 호스트는 기본 참여이므로 +1
       const count = (counts[value] || 0) + 1;
       const bar = el.querySelector('.progress-bar');
@@ -1417,6 +1434,40 @@ async function loadCounts() {
       } else {
         text.textContent = `${count}명 신청`;
         el.classList.add('no-cap');
+      }
+
+      // 추가 모집 규칙: 채널 없거나 정원 마감 → 담기 불가
+      const card = el.closest('.club-card');
+      if (!card || card.classList.contains('disabled')) return;  // closed/soon 상태면 기존 로직 우선
+      let unavailableReason = null;
+      if (!hasChannel) unavailableReason = '채널 미개설';
+      else if (cap && count >= cap) unavailableReason = '정원 마감';
+
+      const addBtn = card.querySelector('.add-btn');
+      const tagsEl = card.querySelector('.club-tags');
+      let reasonTag = tagsEl ? tagsEl.querySelector('.tag-unavailable') : null;
+
+      if (unavailableReason) {
+        card.classList.add('unavailable');
+        if (addBtn && !addBtn.classList.contains('added')) {
+          addBtn.disabled = true;
+          addBtn.textContent = '신청 불가';
+        }
+        if (tagsEl) {
+          if (!reasonTag) {
+            reasonTag = document.createElement('span');
+            reasonTag.className = 'tag tag-unavailable';
+            tagsEl.appendChild(reasonTag);
+          }
+          reasonTag.textContent = unavailableReason;
+        }
+      } else {
+        card.classList.remove('unavailable');
+        if (addBtn && !addBtn.classList.contains('added') && addBtn.disabled) {
+          addBtn.disabled = false;
+          addBtn.textContent = '+ 담기';
+        }
+        if (reasonTag) reasonTag.remove();
       }
     });
   } catch (e) {
