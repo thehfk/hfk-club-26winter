@@ -1413,8 +1413,8 @@ async function loadCounts() {
       const value = el.dataset.clubValue;
       const cap = parseInt(el.dataset.capacity, 10);
       const hasChannel = el.dataset.hasChannel === '1';
-      // 호스트는 기본 참여이므로 +1
-      const count = (counts[value] || 0) + 1;
+      // capacity는 멤버 정원 (호스트 별도)
+      const count = (counts[value] || 0);
       const bar = el.querySelector('.progress-bar');
       const text = el.querySelector('.progress-text');
       if (cap) {
