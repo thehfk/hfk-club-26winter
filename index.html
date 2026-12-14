@@ -851,6 +851,46 @@
   }
   .sticky-bar button:hover { background: #b30000; }
 
+  /* 수정 모드 배너 */
+  .edit-banner {
+    background: #fff8f0;
+    border: 1px solid #f0d8b4;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .edit-banner-title {
+    color: var(--hfk-red);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .edit-banner-body {
+    color: var(--fg-muted, #555);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  #cancelBtn {
+    margin-top: 12px;
+    width: 100%;
+    background: transparent;
+    color: var(--fg-muted, #666);
+    border: 1px solid var(--line);
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  #cancelBtn:hover {
+    color: var(--hfk-red);
+    border-color: var(--hfk-red);
+  }
+  #cancelBtn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
   .done {
     background: var(--card);
     border: 1px solid var(--line);
@@ -1048,6 +1088,11 @@
 
   <form id="hfkForm" novalidate class="form-section">
 
+    <div class="edit-banner" id="editBanner" style="display:none;">
+      <div class="edit-banner-title">현재 신청을 수정 중이에요</div>
+      <div class="edit-banner-body">바꾸고 싶은 항목만 수정한 뒤 아래 '수정 완료' 버튼을 눌러주세요. 신청을 취소하려면 맨 아래 '신청 취소하기'를 눌러주세요.</div>
+    </div>
+
     <h2 class="section-title">신청 정보 입력</h2>
 
     <div class="card">
@@ -1114,12 +1159,13 @@
 
     <div class="submit-wrap">
       <button type="submit" id="submitBtn">제출하기</button>
+      <button type="button" id="cancelBtn" style="display:none;">신청 취소하기</button>
     </div>
   </form>
 
   <div class="done" id="done" style="display:none">
-    <h2>신청이 접수되었습니다</h2>
-    <p>아래 클럽으로 신청해 주셨어요.</p>
+    <h2 id="doneTitle">신청이 접수되었습니다</h2>
+    <p id="doneSubtitle">아래 클럽으로 신청해 주셨어요.</p>
 
     <div class="done-section-title">담은 클럽</div>
     <ul class="done-club-list" id="doneClubList"></ul>
@@ -1127,7 +1173,16 @@
     <div class="done-next">
       <strong>다음 안내</strong><br>
       HFK 슬랙 채널 초대는 12/9(수)부터 순차적으로 진행됩니다. 슬랙을 확인해 주세요.<br>
-      12/12(토)까지 초대되지 않으면 12/13(일)~12/14(월) 추가 접수 때 다시 신청해 주세요.
+      12/12(토)까지 초대되지 않으면 12/13(일)~12/14(월) 추가 접수 때 다시 신청해 주세요.<br><br>
+      신청 수정이나 취소는 Slack 봇 DM으로 받은 '수정 링크'로 접속해 주세요.
+    </div>
+  </div>
+
+  <div class="done" id="doneCancelled" style="display:none">
+    <h2>신청이 취소되었습니다</h2>
+    <p>마음이 바뀌시면 언제든 다시 신청해 주세요.</p>
+    <div class="done-next" style="text-align:center;">
+      <a href="./" style="color: var(--hfk-red); text-decoration: underline;">신청 폼으로 돌아가기</a>
     </div>
   </div>
 
@@ -1143,6 +1198,10 @@
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwr-s_ct55lEvLjZM_T_CBHXIs0A4Z0hdNvyudupm_KoQzdY0eR3vR76nyZHT-C8xrjhg/exec";
 const APPS_AUTH = "hfk1004";
 let SEASON = "";
+
+// 수정 모드: URL ?edit=<token>으로 진입
+const EDIT_TOKEN = new URLSearchParams(location.search).get("edit") || "";
+let IS_EDIT_MODE = false;
 
 
 let CLUBS = [];
@@ -1416,9 +1475,72 @@ async function loadAndRender() {
     loadCounts();
     setInterval(loadCounts, 30000);
     window.addEventListener('focus', loadCounts);
+    if (EDIT_TOKEN) initEditMode();
   } catch (e) {
     console.error('clubs.json load failed', e);
     alert('클럽 목록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
+  }
+}
+
+async function initEditMode() {
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "getApplication",
+        auth: APPS_AUTH,
+        season: SEASON,
+        edit_token: EDIT_TOKEN,
+      }),
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      if (result.error === "application not found") {
+        alert("이미 취소된 신청이거나 유효하지 않은 수정 링크예요. 새 신청으로 안내드릴게요.");
+        history.replaceState(null, "", "./");
+        return;
+      }
+      throw new Error(result.error || "불러오기 실패");
+    }
+    const app = result.application || {};
+    IS_EDIT_MODE = true;
+    document.getElementById("editBanner").style.display = "block";
+    document.getElementById("submitBtn").textContent = "수정 완료";
+    document.getElementById("cancelBtn").style.display = "block";
+    document.title = "[" + (SEASON || "HFK") + "] 클럽 신청 수정";
+
+    // 기본 입력 필드
+    if (document.getElementById("name") && app.name) document.getElementById("name").value = app.name;
+    if (document.getElementById("email") && app.email) document.getElementById("email").value = app.email;
+    if (document.getElementById("phone") && app.phone) document.getElementById("phone").value = app.phone;
+    if (document.getElementById("motivation") && app.motivation) document.getElementById("motivation").value = app.motivation;
+    // 라디오 (host, target)
+    if (app.host) {
+      const hostInput = document.querySelector('input[name="host"][value="' + CSS.escape(app.host) + '"]');
+      if (hostInput) hostInput.checked = true;
+    }
+    if (app.target) {
+      const targetInput = document.querySelector('input[name="target"][value="' + CSS.escape(app.target) + '"]');
+      if (targetInput) targetInput.checked = true;
+    }
+    // 약속 체크박스: 저장된 값이 "y" 또는 "약속합니다."
+    if (app.promise === "y" || app.promise === "약속합니다.") {
+      const pInput = document.querySelector('input[name="promise"]');
+      if (pInput) pInput.checked = true;
+    }
+    // 클럽 선택 복원
+    (app.clubs || []).forEach(v => {
+      state.selected.add(v);
+    });
+    renderClubs();
+    updateSelectionUI();
+    // 폼 영역으로 스크롤
+    setTimeout(() => {
+      document.getElementById("editBanner").scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 200);
+  } catch (e) {
+    console.error('initEditMode failed', e);
+    alert("신청 정보를 불러오지 못했어요: " + e.message);
   }
 }
 
@@ -1573,30 +1695,37 @@ document.getElementById("hfkForm").addEventListener("submit", async function(ev)
 
   const btn = document.getElementById("submitBtn");
   btn.disabled = true;
-  btn.textContent = "제출 중...";
+  btn.textContent = IS_EDIT_MODE ? "수정 중..." : "제출 중...";
 
   try {
+    const applyBody = {
+      action: "apply",
+      auth: APPS_AUTH,
+      season: SEASON,
+      name: name,
+      email: email,
+      phone: phone,
+      host: host,
+      motivation: motivation,
+      target: target,
+      promise: promise[0] || "",
+      clubs: clubs,
+    };
+    if (IS_EDIT_MODE && EDIT_TOKEN) applyBody.edit_token = EDIT_TOKEN;
+
     const res = await fetch(APPS_SCRIPT_URL, {
       method: "POST",
       // Apps Script는 Content-Type을 설정하면 CORS preflight 발생하므로 생략
-      body: JSON.stringify({
-        action: "apply",
-        auth: APPS_AUTH,
-        season: SEASON,
-        name: name,
-        email: email,
-        phone: phone,
-        host: host,
-        motivation: motivation,
-        target: target,
-        promise: promise[0] || "",
-        clubs: clubs,
-      }),
+      body: JSON.stringify(applyBody),
     });
     const result = await res.json();
     if (!result.ok) throw new Error(result.error || "서버 오류");
 
     // 성공 UI: 접수 화면에 담은 클럽 + 이메일 렌더
+    if (IS_EDIT_MODE) {
+      document.getElementById("doneTitle").textContent = "신청이 수정되었습니다";
+      document.getElementById("doneSubtitle").textContent = "아래 클럽으로 변경되었어요.";
+    }
     const doneList = document.getElementById("doneClubList");
     doneList.innerHTML = "";
     clubs.forEach(v => {
@@ -1627,7 +1756,44 @@ document.getElementById("hfkForm").addEventListener("submit", async function(ev)
     console.error(e);
     alert("제출 실패: " + e.message + "\n\n페이지를 새로고침하고 다시 시도해주세요.");
     btn.disabled = false;
-    btn.textContent = "제출하기";
+    btn.textContent = IS_EDIT_MODE ? "수정 완료" : "제출하기";
+  }
+});
+
+// 신청 취소 핸들러
+document.getElementById("cancelBtn").addEventListener("click", async function() {
+  if (!IS_EDIT_MODE || !EDIT_TOKEN) return;
+  if (!confirm("정말 신청을 취소하시겠어요? 되돌릴 수 없어요.")) return;
+  const btn = document.getElementById("cancelBtn");
+  btn.disabled = true;
+  btn.textContent = "취소 중...";
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "cancelApplication",
+        auth: APPS_AUTH,
+        season: SEASON,
+        edit_token: EDIT_TOKEN,
+      }),
+    });
+    const result = await res.json();
+    if (!result.ok) throw new Error(result.error || "서버 오류");
+
+    document.getElementById("hfkForm").style.display = "none";
+    document.querySelector(".filter-bar").style.display = "none";
+    document.getElementById("clubGrid").style.display = "none";
+    document.querySelectorAll(".card.compact").forEach(el => el.style.display = "none");
+    document.querySelector("header.page-header").style.display = "none";
+    document.getElementById("doneCancelled").style.display = "block";
+    const sticky = document.getElementById("stickyBar");
+    if (sticky) sticky.classList.remove("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    console.error(e);
+    alert("취소 실패: " + e.message);
+    btn.disabled = false;
+    btn.textContent = "신청 취소하기";
   }
 });
 
