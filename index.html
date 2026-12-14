@@ -855,15 +855,59 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 48px 28px;
-    text-align: center;
+    padding: 40px 28px;
   }
   .done h2 {
     color: var(--hfk-red);
     margin: 0 0 14px;
     font-size: 22px;
+    text-align: center;
   }
-  .done p { margin: 8px 0; font-size: 15px; }
+  .done p { margin: 8px 0; font-size: 15px; text-align: center; }
+  .done-email {
+    display: block;
+    margin: 6px 0 24px;
+    font-size: 14px;
+    color: var(--fg-muted, #666);
+    text-align: center;
+  }
+  .done-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg-muted, #666);
+    margin: 28px 0 10px;
+    letter-spacing: 0.02em;
+  }
+  .done-club-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    border-top: 1px solid var(--line);
+  }
+  .done-club-list li {
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+  }
+  .done-club-name { font-weight: 600; }
+  .done-club-meta {
+    color: var(--fg-muted, #666);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .done-next {
+    background: var(--hfk-paper, #fafafa);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .done-next strong { color: var(--hfk-red); }
 
   @media (max-width: 720px) {
     .wrap { padding: 16px 12px 140px; }
@@ -1075,7 +1119,16 @@
 
   <div class="done" id="done" style="display:none">
     <h2>신청이 접수되었습니다</h2>
-    <p>HFK 슬랙 채널 초대는 12/9(수)부터 순차적으로 진행됩니다.</p>
+    <p>아래 클럽으로 신청해 주셨어요.</p>
+
+    <div class="done-section-title">담은 클럽</div>
+    <ul class="done-club-list" id="doneClubList"></ul>
+
+    <div class="done-next">
+      <strong>다음 안내</strong><br>
+      HFK 슬랙 채널 초대는 12/9(수)부터 순차적으로 진행됩니다. 슬랙을 확인해 주세요.<br>
+      12/12(토)까지 초대되지 않으면 12/13(일)~12/14(월) 추가 접수 때 다시 신청해 주세요.
+    </div>
   </div>
 
 </div>
@@ -1543,7 +1596,24 @@ document.getElementById("hfkForm").addEventListener("submit", async function(ev)
     const result = await res.json();
     if (!result.ok) throw new Error(result.error || "서버 오류");
 
-    // 성공 UI
+    // 성공 UI: 접수 화면에 담은 클럽 + 이메일 렌더
+    const doneList = document.getElementById("doneClubList");
+    doneList.innerHTML = "";
+    clubs.forEach(v => {
+      const club = CLUBS.find(c => c.value === v);
+      if (!club) return;
+      const li = document.createElement("li");
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "done-club-name";
+      nameSpan.textContent = club.name;
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "done-club-meta";
+      metaSpan.textContent = `${club.type} · ${club.mode} · 디파짓 ${club.deposit}`;
+      li.appendChild(nameSpan);
+      li.appendChild(metaSpan);
+      doneList.appendChild(li);
+    });
+
     document.getElementById("hfkForm").style.display = "none";
     document.querySelector(".filter-bar").style.display = "none";
     document.getElementById("clubGrid").style.display = "none";
